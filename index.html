@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RISCO — Forms Comparison</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:       #f0f4f8;
+  --surface:  #ffffff;
+  --surface2: #f8fafc;
+  --border:   #e2e8f0;
+  --border2:  #cbd5e1;
+  --text:     #1e293b;
+  --text2:    #475569;
+  --text3:    #94a3b8;
+  --blue:     #2563eb;
+  --blue-lt:  #eff6ff;
+  --blue-bd:  #bfdbfe;
+  --green:    #16a34a;
+  --green-lt: #f0fdf4;
+  --green-bd: #bbf7d0;
+  --amber:    #b45309;
+  --amber-lt: #fffbeb;
+  --amber-bd: #fde68a;
+  --red:      #dc2626;
+  --red-lt:   #fef2f2;
+  --red-bd:   #fecaca;
+  --teal:     #0f766e;
+  --teal-lt:  #f0fdfa;
+  --teal-bd:  #99f6e4;
+  --radius:   10px;
+  --radius-sm:6px;
+  --shadow:   0 1px 3px rgba(0,0,0,.08), 0 1px 8px rgba(0,0,0,.04);
+  --shadow-md:0 4px 16px rgba(0,0,0,.1), 0 1px 4px rgba(0,0,0,.06);
+}
+
+html,body{
+  min-height:100vh;
+  background:var(--bg);
+  font-family:'Inter',system-ui,sans-serif;
+  font-size:14px;
+  color:var(--text);
+  line-height:1.55;
+}
+
+/* ── wrapper ──────────────────────── */
+.rc-wrap{
+  max-width:980px;
+  margin:0 auto;
+  padding:1.75rem 1.25rem 4rem;
+}
+
+/* ── header ───────────────────────── */
+.rc-header{
+  display:flex;align-items:center;gap:14px;
+  margin-bottom:1.75rem;
+  padding:1rem 1.25rem;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+.rc-logo{
+  width:42px;height:42px;border-radius:10px;
+  background:linear-gradient(135deg,#1d4ed8,#3b82f6);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+  box-shadow:0 2px 8px rgba(37,99,235,.3);
+}
+.rc-header h1{font-size:18px;font-weight:700;color:var(--text);letter-spacing:-.3px}
+.rc-header p{font-size:12px;color:var(--text3);margin-top:1px}
+.rc-badge{
+  margin-left:auto;font-size:11px;font-weight:600;
+  background:var(--blue-lt);color:var(--blue);
+  border:1px solid var(--blue-bd);border-radius:20px;
+  padding:3px 10px;font-family:'JetBrains Mono',monospace;flex-shrink:0;
+}
+
+/* ── stepper ──────────────────────── */
+.stepper{
+  display:flex;align-items:center;gap:0;
+  margin-bottom:1.5rem;
+}
+.step-node{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.step-circle{
+  width:28px;height:28px;border-radius:50%;
+  border:2px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:600;color:var(--text3);
+  transition:all .25s;background:var(--surface);
+}
+.step-node.active .step-circle{border-color:var(--blue);color:var(--blue);background:var(--blue-lt)}
+.step-node.done   .step-circle{border-color:var(--green);color:#fff;background:var(--green);font-size:13px}
+.step-label{font-size:12px;font-weight:500;color:var(--text3);transition:color .25s}
+.step-node.active .step-label{color:var(--blue)}
+.step-node.done   .step-label{color:var(--green)}
+.step-line{flex:1;height:2px;background:var(--border);margin:0 10px;transition:background .3s;border-radius:2px}
+.step-line.done{background:var(--green)}
+
+/* ── cards ────────────────────────── */
+.card{
+  background:var(--surface);
+  border:1.5px solid var(--border);
+  border-radius:var(--radius);
+  padding:1.25rem;
+  margin-bottom:1rem;
+  box-shadow:var(--shadow);
+  transition:border-color .25s;
+  position:relative;
+}
+.card.active{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.08),var(--shadow)}
+.card.done{border-color:var(--green-bd);background:#fafffe}
+
+.card-strip{
+  position:absolute;top:0;left:0;right:0;height:3px;
+  border-radius:var(--radius) var(--radius) 0 0;
+  background:var(--border);transition:background .25s;
+}
+.card.active .card-strip{background:linear-gradient(90deg,var(--blue),#60a5fa)}
+.card.done   .card-strip{background:var(--green)}
+
+.card-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:1rem;margin-top:2px}
+.card-icon{
+  width:36px;height:36px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;
+  background:var(--surface2);border:1px solid var(--border);
+}
+.card.active .card-icon{background:var(--blue-lt);border-color:var(--blue-bd)}
+.card.done   .card-icon{background:var(--green-lt);border-color:var(--green-bd)}
+.card-title{font-size:14.5px;font-weight:600;color:var(--text);margin-bottom:2px}
+.card-sub{font-size:12px;color:var(--text2)}
+
+/* ── upload zone ──────────────────── */
+.upload-zone{
+  border:2px dashed var(--border2);
+  border-radius:var(--radius-sm);
+  padding:1.75rem 1rem;
+  text-align:center;
+  cursor:pointer;
+  transition:all .2s;
+  position:relative;
+  background:var(--surface2);
+}
+.upload-zone:hover,.upload-zone.dragging{
+  border-color:var(--blue);background:var(--blue-lt);
+}
+.upload-zone.loaded{
+  border-color:var(--green);border-style:solid;background:var(--green-lt);
+}
+.upload-zone input[type=file]{
+  position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;z-index:2;
+}
+.uz-emoji{font-size:28px;margin-bottom:6px;display:block}
+.uz-label{font-size:13px;font-weight:500;color:var(--text2);margin-bottom:2px}
+.uz-hint{font-size:11px;color:var(--text3)}
+
+/* ── parse badges ─────────────────── */
+.pbadges{display:flex;flex-wrap:wrap;gap:7px;margin-top:.875rem}
+.pb{
+  display:flex;align-items:center;gap:6px;
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:5px;padding:5px 10px;font-size:12px;color:var(--text2);
+}
+.pb strong{color:var(--text);font-weight:600}
+.dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.dot-b{background:var(--blue)}.dot-a{background:#f59e0b}
+.dot-g{background:var(--green)}.dot-r{background:var(--red)}
+
+/* ── alert ────────────────────────── */
+.alert-box{
+  display:none;margin-top:.75rem;padding:9px 12px;
+  background:var(--red-lt);border:1px solid var(--red-bd);
+  border-radius:var(--radius-sm);font-size:12.5px;color:var(--red);
+}
+
+/* ── textarea ─────────────────────── */
+textarea{
+  width:100%;min-height:120px;
+  padding:10px 12px;
+  border:1.5px solid var(--border);
+  border-radius:var(--radius-sm);
+  font-size:12.5px;font-family:'JetBrains Mono',monospace;
+  resize:vertical;background:var(--surface2);color:var(--text);
+  line-height:1.65;transition:border-color .2s,box-shadow .2s;
+}
+textarea::placeholder{color:var(--text3)}
+textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+
+/* ── detect note ──────────────────── */
+.detect-note{
+  display:none;align-items:center;gap:6px;
+  margin-top:6px;font-size:12px;color:var(--text2);
+}
+.detect-note .ok{color:var(--green);font-weight:600}
+
+/* ── hint ─────────────────────────── */
+.hint-box{
+  margin-top:8px;padding:7px 11px;
+  background:var(--blue-lt);border:1px solid var(--blue-bd);
+  border-radius:var(--radius-sm);font-size:12px;color:#1d4ed8;
+}
+
+/* ── action bar ───────────────────── */
+.action-bar{
+  display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+  margin-bottom:1.25rem;
+  padding:1rem 1.25rem;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+.btn-primary{
+  display:flex;align-items:center;gap:7px;
+  background:var(--blue);color:#fff;border:none;
+  border-radius:7px;padding:9px 20px;
+  font-size:13px;font-weight:600;cursor:pointer;
+  font-family:'Inter',sans-serif;
+  box-shadow:0 2px 8px rgba(37,99,235,.3);
+  transition:all .18s;
+}
+.btn-primary:hover:not(:disabled){
+  background:#1d4ed8;
+  box-shadow:0 4px 16px rgba(37,99,235,.4);
+  transform:translateY(-1px);
+}
+.btn-primary:disabled{
+  background:#94a3b8;box-shadow:none;cursor:not-allowed;transform:none;
+}
+.btn-sec{
+  background:var(--surface);border:1.5px solid var(--border2);
+  border-radius:7px;padding:8px 14px;font-size:12.5px;
+  cursor:pointer;color:var(--text2);font-family:'Inter',sans-serif;
+  transition:all .15s;
+}
+.btn-sec:hover{background:var(--surface2);color:var(--text);border-color:var(--border)}
+.status-pill{
+  margin-left:auto;font-size:11.5px;color:var(--text3);font-style:italic;
+}
+
+/* ── stats ────────────────────────── */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.25rem}
+.stat{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:14px 10px;text-align:center;
+  box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.stat::after{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.stat.sg::after{background:var(--green)}
+.stat.uw::after{background:#f59e0b}
+.stat.nr::after{background:var(--red)}
+.stat.po::after{background:var(--teal)}
+.stat-n{font-size:30px;font-weight:700;line-height:1;margin-bottom:3px}
+.stat-n.cg{color:var(--green)}.stat-n.ca{color:#b45309}
+.stat-n.cr{color:var(--red)}.stat-n.ct{color:var(--teal)}
+.stat-l{font-size:11px;color:var(--text2);line-height:1.4}
+
+/* ── results ──────────────────────── */
+.results-card{
+  background:var(--surface);border:1.5px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow-md);margin-bottom:1rem;
+}
+
+/* search */
+.results-search{padding:10px 14px;border-bottom:1px solid var(--border);background:var(--surface2)}
+.search-wrap{position:relative}
+.search-wrap::before{content:'🔍';position:absolute;left:9px;top:50%;transform:translateY(-50%);font-size:12px;pointer-events:none}
+.search-inp{
+  width:100%;padding:7px 10px 7px 30px;
+  border:1px solid var(--border2);border-radius:var(--radius-sm);
+  font-size:12.5px;background:var(--surface);color:var(--text);
+  font-family:'Inter',sans-serif;
+}
+.search-inp:focus{outline:none;border-color:var(--blue)}
+
+/* section */
+.section{}
+.sec-hd{
+  display:flex;align-items:center;gap:10px;
+  padding:11px 16px;cursor:pointer;user-select:none;
+  border-bottom:1px solid var(--border);
+  transition:background .15s;
+}
+.sec-hd:hover{background:var(--surface2)}
+.sec-hd-icon{
+  width:28px;height:28px;border-radius:7px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;flex-shrink:0;font-weight:700;
+}
+.sec-hd-title{font-size:13px;font-weight:600;flex:1}
+.sec-hd-sub{font-size:11.5px;font-weight:400;color:var(--text3);margin-left:4px}
+.pill{font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;flex-shrink:0}
+.p-g{background:var(--green-lt);color:var(--green);border:1px solid var(--green-bd)}
+.p-a{background:var(--amber-lt);color:var(--amber);border:1px solid var(--amber-bd)}
+.p-r{background:var(--red-lt);color:var(--red);border:1px solid var(--red-bd)}
+.p-t{background:var(--teal-lt);color:var(--teal);border:1px solid var(--teal-bd)}
+.sec-arrow{font-size:10px;color:var(--text3);transition:transform .2s}
+.sec-arrow.open{transform:rotate(90deg)}
+
+/* table */
+.col-hdr{
+  display:grid;grid-template-columns:175px 1fr 200px;gap:8px;
+  padding:6px 16px;background:var(--surface2);
+  border-bottom:1px solid var(--border);
+}
+.col-hdr span{font-size:10.5px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em}
+.form-row{
+  display:grid;grid-template-columns:175px 1fr 200px;gap:8px;
+  align-items:center;padding:8px 16px;
+  border-bottom:1px solid #f1f5f9;
+  font-size:12.5px;transition:background .1s;
+  position:relative;
+}
+.form-row:last-child{border-bottom:none}
+.form-row:hover{background:#fafbfd}
+.form-row::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;
+  width:3px;opacity:0;transition:opacity .15s;
+}
+.form-row:hover::before{opacity:1}
+.fr-sg::before{background:var(--green)}
+.fr-uw::before{background:#f59e0b}
+.fr-nr::before{background:var(--red)}
+.fr-po::before{background:var(--teal)}
+.f-num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11.5px;color:var(--text2);word-break:break-all;line-height:1.4;
+}
+.f-name{color:var(--text);line-height:1.4}
+.f-name em{color:var(--text3);font-size:11.5px}
+.note-inp{
+  width:100%;border:1px solid var(--border);border-radius:5px;
+  padding:5px 8px;font-size:11.5px;background:var(--surface2);
+  color:var(--text);font-family:'Inter',sans-serif;transition:all .15s;
+}
+.note-inp:focus{outline:none;border-color:var(--blue);background:#fff}
+.note-inp.has-note{border-color:var(--green-bd);background:var(--green-lt);color:var(--green)}
+.empty-msg{padding:18px 16px;font-size:12.5px;color:var(--text3);font-style:italic;text-align:center}
+
+/* ── export ───────────────────────── */
+.export-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:.875rem}
+
+/* ── toast ────────────────────────── */
+.toast-area{position:fixed;bottom:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+.toast{
+  display:flex;align-items:center;gap:8px;
+  background:#fff;border:1px solid var(--border);
+  border-radius:8px;padding:10px 14px;font-size:13px;color:var(--text);
+  box-shadow:var(--shadow-md);animation:tin .3s ease;max-width:300px;
+}
+.toast.ok{border-color:var(--green-bd);background:var(--green-lt);color:var(--green)}
+.toast.err{border-color:var(--red-bd);background:var(--red-lt);color:var(--red)}
+.toast.warn{border-color:var(--amber-bd);background:var(--amber-lt);color:var(--amber)}
+@keyframes tin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes tout{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(6px)}}
+
+/* ── discrepancy flag ─────────────── */
+.flag-btn{
+  background:none;border:1px solid var(--border2);border-radius:5px;
+  padding:3px 8px;font-size:11px;cursor:pointer;color:var(--text3);
+  font-family:'Inter',sans-serif;transition:all .15s;white-space:nowrap;
+}
+.flag-btn:hover{border-color:#f59e0b;color:#b45309;background:var(--amber-lt)}
+.flag-btn.flagged{border-color:#f59e0b;color:#b45309;background:var(--amber-lt);font-weight:600}
+.disc-inp-wrap{
+  display:none;grid-column:1/-1;
+  padding:6px 0 4px;
+}
+.disc-inp-wrap.open{display:block}
+.disc-inp{
+  width:100%;border:1px solid #f59e0b;border-radius:5px;
+  padding:5px 10px;font-size:12px;background:#fffbeb;color:#78350f;
+  font-family:'Inter',sans-serif;
+}
+.disc-inp:focus{outline:none;border-color:#b45309}
+.disc-inp::placeholder{color:#d97706}
+
+/* discrepancy results section */
+.disc-section{
+  background:#fffbeb;border:1.5px solid #fde68a;
+  border-radius:var(--radius);margin-bottom:1rem;overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.disc-section-hd{
+  display:flex;align-items:center;gap:10px;
+  padding:11px 16px;border-bottom:1px solid #fde68a;
+  background:#fef9c3;cursor:pointer;user-select:none;
+}
+.disc-section-hd-icon{
+  width:28px;height:28px;border-radius:7px;
+  background:#fef08a;color:#b45309;
+  display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;
+}
+.disc-hd-title{font-size:13px;font-weight:600;color:#92400e;flex:1}
+.disc-hd-sub{font-size:11.5px;font-weight:400;color:#b45309;margin-left:4px}
+.disc-pill{font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;
+  background:#fef08a;color:#b45309;border:1px solid #fde68a;flex-shrink:0}
+.disc-row{
+  display:grid;grid-template-columns:175px 1fr;gap:8px;
+  padding:9px 16px;border-bottom:1px solid #fef3c7;
+  font-size:12.5px;align-items:start;
+}
+.disc-row:last-child{border-bottom:none}
+.disc-form-num{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#92400e;word-break:break-all}
+.disc-note-text{color:#78350f;font-size:12px;line-height:1.45}
+.disc-form-name{color:#b45309;font-size:11.5px}
+.disc-empty{padding:14px 16px;font-size:12.5px;color:#b45309;font-style:italic;text-align:center}
+
+@media print{
+  .no-print{display:none!important}
+  body,html{background:#fff}
+  .card,.results-card,.stat{border:1px solid #ddd!important;box-shadow:none!important}
+  .note-inp{border:none!important;background:transparent!important}
+}
+
+/* ── responsive ───────────────────── */
+@media(max-width:680px){
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .col-hdr,.form-row{grid-template-columns:140px 1fr}
+  .col-hdr span:last-child,.form-row .note-inp{display:none}
+  .stepper .step-label{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="rc-wrap">
+
+  <!-- ─── Header ───────────────────────────── -->
+  <header class="rc-header no-print">
+    <div class="rc-logo">🛡️</div>
+    <div>
+      <h1>Forms Comparison</h1>
+      <p>Match policy forms against PUMAA — flag gaps, extras & unknowns instantly</p>
+    </div>
+    <span class="rc-badge">v1.0</span>
+  </header>
+
+  <!-- ─── Stepper ──────────────────────────── -->
+  <div class="stepper no-print">
+    <div class="step-node active" id="sn1">
+      <div class="step-circle" id="sc1">1</div>
+      <span class="step-label">Upload PUMAA</span>
+    </div>
+    <div class="step-line" id="sl1"></div>
+    <div class="step-node" id="sn2">
+      <div class="step-circle" id="sc2">2</div>
+      <span class="step-label">Paste Policy</span>
+    </div>
+    <div class="step-line" id="sl2"></div>
+    <div class="step-node" id="sn3">
+      <div class="step-circle" id="sc3">3</div>
+      <span class="step-label">Review Results</span>
+    </div>
+  </div>
+
+  <!-- ─── Step 1: Upload PUMAA ─────────────── -->
+  <div class="card active" id="card1">
+    <div class="card-strip"></div>
+    <div class="card-head">
+      <div class="card-icon" id="ci1">📄</div>
+      <div>
+        <div class="card-title">Upload the PUMAA Forms page</div>
+        <div class="card-sub">Save the Forms page from PUMAA (Ctrl + S → Webpage Complete) then drop it here</div>
+      </div>
+    </div>
+
+    <div class="upload-zone" id="dropZone">
+      <input type="file" id="htmlFile" accept=".html,.htm" onchange="handleFile(this)">
+      <span class="uz-emoji" id="uzEmoji">📥</span>
+      <div class="uz-label" id="uzLabel">Click to choose or drag & drop here</div>
+      <div class="uz-hint" id="uzHint">Accepts the saved PUMAA Forms HTML file</div>
+    </div>
+
+    <div id="alert1" class="alert-box">
+      ⚠️ No endorsement forms found. Make sure you saved the correct PUMAA page (the Endorsements step).
+    </div>
+
+    <div id="parseBadges" class="pbadges" style="display:none"></div>
+  </div>
+
+  <!-- ─── Step 2: Policy forms ─────────────── -->
+  <div class="card" id="card2">
+    <div class="card-strip"></div>
+    <div class="card-head">
+      <div class="card-icon" id="ci2">📋</div>
+      <div>
+        <div class="card-title">Paste the policy form list</div>
+        <div class="card-sub">Copy from your policy PDF — any layout works: one per line, comma-separated, or with form names</div>
+      </div>
+    </div>
+
+    <textarea id="policyText" oninput="onPolicyInput()" placeholder="Paste form numbers here. Accepted formats:
+
+  HO 00 03 10 00    Homeowners 3 - Special Form
+  LMA 3201
+  - (RSC WE 01 2023) War and Cyber War Exclusion
+  - (HO 04 96 04 91) No Section II - Liability Coverage
+  RSC CP 09 2021, HO 04 20 10 00
+  HISCWLD  Covered Water Loss Deductible"></textarea>
+
+    <div class="detect-note" id="detectNote">
+      <span class="ok">✓</span>
+      <span id="detectText">0 form numbers detected</span>
+    </div>
+
+    <div class="hint-box">
+      💡 Tip: Parenthesised numbers like <strong>(RSC WE 01 2023)</strong> are extracted automatically. Spaces and capitalisation are ignored.
+    </div>
+  </div>
+
+  <!-- ─── Action bar ────────────────────────── -->
+  <div class="action-bar no-print">
+    <button class="btn-primary" id="runBtn" onclick="runComparison()" disabled>
+      ▶&nbsp; Compare Forms
+    </button>
+    <button class="btn-sec" onclick="loadDemo()">Load Demo</button>
+    <button class="btn-sec" onclick="resetAll()">↺ Reset</button>
+    <span class="status-pill" id="statusPill">Upload a PUMAA file and paste form numbers to begin</span>
+  </div>
+
+  <!-- ─── Results ───────────────────────────── -->
+  <div id="resultsArea" style="display:none">
+
+    <div class="stats-row" id="statsRow"></div>
+
+    <div class="results-card">
+
+      <!-- Search -->
+      <div class="results-search no-print">
+        <div class="search-wrap">
+          <input class="search-inp" id="searchInp" placeholder="Filter form numbers or names…" oninput="filterRows(this.value)">
+        </div>
+      </div>
+
+      <!-- Sections injected here -->
+      <div id="sectionsWrap"></div>
+    </div>
+
+    <!-- Discrepancy section (live, updated as user flags rows) -->
+    <div class="disc-section no-print" id="discSection" style="display:none">
+      <div class="disc-section-hd" onclick="toggleSec('discBody','discArr')">
+        <div class="disc-section-hd-icon">⚠</div>
+        <span class="disc-hd-title">PUMAA vs Policy — Form Name Discrepancy
+          <span class="disc-hd-sub">— Same form code, different name. Review before binding.</span>
+        </span>
+        <span class="disc-pill" id="discCount">0</span>
+        <span class="sec-arrow open" id="discArr">▶</span>
+      </div>
+      <div id="discBody">
+        <div class="disc-col-hdr" style="display:grid;grid-template-columns:175px 1fr;gap:8px;padding:6px 16px;background:#fef9c3;border-bottom:1px solid #fde68a">
+          <span style="font-size:10.5px;font-weight:600;color:#b45309;text-transform:uppercase;letter-spacing:.06em">Form Number</span>
+          <span style="font-size:10.5px;font-weight:600;color:#b45309;text-transform:uppercase;letter-spacing:.06em">Discrepancy Note</span>
+        </div>
+        <div id="discRows"><div class="disc-empty">No discrepancies flagged yet — use ⚠ Flag on any matched row above</div></div>
+      </div>
+    </div>
+
+    <div class="export-row no-print">
+      <button class="btn-sec" onclick="doCopy()">📋 Copy Full Report</button>
+      <button class="btn-sec" onclick="copyFormattedList()" style="background:#fffbeb;border-color:#fde68a;color:#92400e">📄 Copy Formatted List</button>
+      <button class="btn-sec" onclick="doCSV()">⬇ Download CSV</button>
+      <button class="btn-sec" onclick="window.print()">🖨 Print / PDF</button>
+    </div>
+  </div>
+
+</div><!-- /.rc-wrap -->
+
+<!-- Toast area -->
+<div class="toast-area" id="toastArea"></div>
+
+<script>
+/* ════════════════════════════════════════
+   STATE
+════════════════════════════════════════ */
+let pumaaData     = {sys:[], uw:[], quoteNum:'', insured:''};
+let notes         = {};
+let discrepancies = {}; // key: "sid_i"  value: {item, note}
+let lastResult    = {c1:[], c2:[], c3:[], c4:[]};
+let htmlLoaded    = false;
+let policyLoaded  = false;
+
+/* ════════════════════════════════════════
+   UTILS
+════════════════════════════════════════ */
+function norm(s){
+  return (s||'').toUpperCase().replace(/[\s\/\.\-\(\)]/g,'').trim();
+}
+
+function showToast(msg, type='ok', ms=3500){
+  const area = document.getElementById('toastArea');
+  const t = document.createElement('div');
+  t.className = 'toast '+type;
+  const icon = type==='ok'?'✓':type==='err'?'✕':'⚠';
+  t.textContent = icon+' '+msg;
+  area.appendChild(t);
+  setTimeout(()=>{
+    t.style.animation='tout .3s ease forwards';
+    setTimeout(()=>t.remove(), 320);
+  }, ms);
+}
+
+/* ════════════════════════════════════════
+   PARSE PUMAA HTML
+════════════════════════════════════════ */
+function parseHTMLContent(html){
+  const parser = new DOMParser();
+  const doc    = parser.parseFromString(html, 'text/html');
+  const res    = {sys:[], uw:[], quoteNum:'', insured:''};
+
+  // Quote number / insured name from flowtab
+  const ft = doc.querySelector('.flowtab');
+  if(ft){
+    res.quoteNum = (ft.childNodes[0]?.textContent||'').trim();
+    res.insured  = (ft.querySelector('.text')?.textContent||'').trim();
+  }
+
+  // Walk each card-body looking for form lists
+  doc.querySelectorAll('.card-body').forEach(cb=>{
+    const sub = cb.querySelector('.subtitle');
+    if(!sub) return;
+    const t   = sub.textContent.toLowerCase();
+    const isSys = t.includes('system generated') || t.includes('system-generated');
+    const isUW  = t.includes('underwriter');
+    if(!isSys && !isUW) return;
+
+    // Note: PUMAA uses ".endrosment-list" (their typo)
+    cb.querySelectorAll('.endrosment-list').forEach(row=>{
+      const lbl    = row.querySelector('.container1');
+      const nameEl = row.querySelector('.col-form-label a') || row.querySelector('.col-form-label');
+      if(!lbl) return;
+      const cl = lbl.cloneNode(true);
+      cl.querySelectorAll('input,span').forEach(e=>e.remove());
+      const num  = cl.textContent.replace(/\s+/g,' ').trim();
+      const desc = (nameEl?.textContent||'').replace(/\s+/g,' ').trim();
+      if(!num || num.length < 2) return;
+      if(isSys)      res.sys.push({num, desc});
+      else if(isUW)  res.uw.push({num, desc});
+    });
+  });
+
+  return res;
+}
+
+/* ════════════════════════════════════════
+   FILE HANDLER
+════════════════════════════════════════ */
+function handleFile(input){
+  const file = input.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const parsed = parseHTMLContent(e.target.result);
+    document.getElementById('alert1').style.display = 'none';
+
+    if(!parsed.sys.length && !parsed.uw.length){
+      document.getElementById('alert1').style.display = 'block';
+      showToast('No forms found — wrong PUMAA page?', 'err');
+      return;
+    }
+
+    pumaaData  = parsed;
+    htmlLoaded = true;
+    renderParseBadges(parsed, file.name);
+    advanceStep(1);
+    checkRunnable();
+    showToast('Loaded '+( parsed.sys.length+parsed.uw.length)+' forms from PUMAA');
+  };
+  reader.onerror = ()=> showToast('Could not read file', 'err');
+  reader.readAsText(file);
+}
+
+function renderParseBadges(d, fname){
+  const pb = document.getElementById('parseBadges');
+  pb.style.display = 'flex';
+  pb.innerHTML = `
+    <div class="pb"><span class="dot dot-b"></span><strong>${d.sys.length}</strong> system generated</div>
+    <div class="pb"><span class="dot dot-a"></span><strong>${d.uw.length}</strong> underwriter choice</div>
+    <div class="pb"><span class="dot dot-g"></span>${escHtml(fname)}${d.quoteNum?' &middot; '+escHtml(d.quoteNum):''}</div>
+  `;
+  document.getElementById('uzEmoji').textContent = '✅';
+  document.getElementById('uzLabel').textContent = 'File loaded — drop another to replace';
+  document.getElementById('uzHint').textContent  = fname;
+  document.getElementById('dropZone').classList.add('loaded');
+}
+
+/* ════════════════════════════════════════
+   POLICY TEXT PARSER
+   Handles:
+   1. Direct form numbers (spaced or not)
+   2. (FORM NUMBER) parenthesised format
+   3. Bullet/dash prefixed lines
+   4. Comma-separated / tab-separated
+════════════════════════════════════════ */
+function extractPolicyForms(raw){
+  if(!raw.trim()) return [];
+
+  const sysMap = {}, uwMap = {};
+  pumaaData.sys.forEach(f => sysMap[norm(f.num)] = f);
+  pumaaData.uw.forEach( f => uwMap[ norm(f.num)] = f);
+
+  const found = [];
+  const seen  = new Set();
+
+  function tryAdd(candidate){
+    const c = (candidate||'').replace(/\s+/g,' ').trim();
+    if(!c || c.length < 2) return;
+    const k = norm(c);
+    if(k.length < 2 || seen.has(k)) return;
+    seen.add(k);
+    if(sysMap[k])           found.push({raw:c, num:sysMap[k].num, desc:sysMap[k].desc, src:'sys'});
+    else if(uwMap[k])       found.push({raw:c, num:uwMap[k].num,  desc:uwMap[k].desc,  src:'uw'});
+    // Only add as unknown if it contains at least one digit — avoids abbreviations like (EDRE)
+    else if(/[0-9]/.test(k)) found.push({raw:c, num:c,             desc:'',             src:'unknown'});
+  }
+
+  // PASS 1 — Regex-match every known PUMAA form number inside raw text
+  // (flexible spacing so "RSC WE012023" matches "RSC WE 01 2023")
+  [...pumaaData.sys, ...pumaaData.uw].forEach(f=>{
+    const escaped = f.num
+      .replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
+      .replace(/\s+/g,'[\\s\\-\\.]*');
+    const re = new RegExp('(?<![A-Z0-9])'+escaped+'(?![A-Z0-9])','i');
+    if(re.test(raw)) tryAdd(f.num);
+  });
+
+  // PASS 2 — Extract from parentheses: (RSC WE 01 2023)
+  const parenRe = /\(\s*([A-Z0-9][A-Z0-9\s\-\.\/]{1,40}?)\s*\)/gi;
+  let m;
+  while((m = parenRe.exec(raw)) !== null) tryAdd(m[1]);
+
+  // PASS 3 — Line-by-line extraction
+  raw.split(/[\r\n]+/).forEach(line=>{
+    // Strip leading bullet/dash/bullet characters
+    const stripped = line.replace(/^[\s\-\•\*\·]+/,'').trim();
+
+    // Split on wide delimiters (2+ spaces, tab, comma)
+    stripped.split(/\s{2,}|\t|,/).forEach(chunk=>{
+      // Step A: strip leading spaces, dashes, opening parens
+      let c = chunk.replace(/^[\s\-\(\)]+/,'').trim();
+
+      // Step B: KEY FIX — if chunk contains "FORMNUM) rest of description",
+      // extract only the part BEFORE the first closing paren.
+      // e.g. "LMA5021) Applicable Law USA" → try "LMA5021"
+      //      "(NMA1331) Cancellation Clause" → try "NMA1331"
+      if(c.includes(')')){
+        const beforeParen = c.match(/^([A-Z0-9][A-Z0-9\s\-\.\/]{0,35}?)\s*\)/i);
+        if(beforeParen){
+          tryAdd(beforeParen[1].trim());
+          return; // handled — do NOT also add the full mangled string
+        }
+      }
+
+      // Step C: strip any remaining trailing parens/spaces
+      c = c.replace(/[\s\(\)\-]+$/,'').trim();
+
+      if(c.length < 3 || c.length > 50) return;
+      if(!/[A-Z0-9]/i.test(c)) return;
+      const k = norm(c);
+      if(seen.has(k)) return;
+      // Match known forms
+      if(sysMap[k] || uwMap[k]){ tryAdd(c); return; }
+      // Heuristic: looks like a form code (has digits, not pure lowercase words)
+      if(c.match(/^[A-Z0-9]/i) && c.match(/[0-9]/) && !c.match(/^[a-z][a-z\s]{5,}$/)) tryAdd(c);
+    });
+  });
+
+  return found;
+}
+
+/* ════════════════════════════════════════
+   POLICY INPUT EVENT
+════════════════════════════════════════ */
+function onPolicyInput(){
+  const forms = extractPolicyForms(document.getElementById('policyText').value);
+  const el    = document.getElementById('detectNote');
+  const dt    = document.getElementById('detectText');
+  if(forms.length > 0){
+    el.style.display = 'flex';
+    dt.textContent   = forms.length+' form number'+(forms.length!==1?'s':'')+' detected';
+    policyLoaded     = true;
+    document.getElementById('card2').classList.add('active');
+    document.getElementById('sn2').classList.add('active');
+  } else {
+    el.style.display = 'none';
+    policyLoaded = false;
+  }
+  checkRunnable();
+}
+
+/* ════════════════════════════════════════
+   RUN COMPARISON
+════════════════════════════════════════ */
+function runComparison(){
+  const raw   = document.getElementById('policyText').value;
+  const forms = extractPolicyForms(raw);
+  if(!forms.length){
+    showToast('No form numbers detected — paste some form numbers first', 'err');
+    return;
+  }
+
+  const sysMap      = {}, uwMap = {};
+  pumaaData.sys.forEach(f => sysMap[norm(f.num)] = f);
+  pumaaData.uw.forEach( f => uwMap[ norm(f.num)] = f);
+
+  const policyNorms = new Set(forms.map(f=>norm(f.num)));
+
+  // Categorise
+  const c1 = forms.filter(f=>f.src==='sys');                   // In policy + PUMAA system
+  const c2 = forms.filter(f=>f.src==='uw');                    // In policy + PUMAA UW choice
+  const c3 = forms.filter(f=>f.src==='unknown');               // In policy, NOT in PUMAA
+  // c4: Only System Generated forms not in policy (UW choice is optional so excluded)
+  const c4 = pumaaData.sys.filter(f=>!policyNorms.has(norm(f.num)));
+
+  lastResult = {c1,c2,c3,c4};
+  notes = {};
+
+  renderStats(c1,c2,c3,c4);
+  renderSections(c1,c2,c3,c4);
+
+  advanceStep(2);
+  advanceStep(3);
+
+  document.getElementById('resultsArea').style.display = 'block';
+  setTimeout(()=>document.getElementById('resultsArea').scrollIntoView({behavior:'smooth',block:'start'}),80);
+
+  const msg = c3.length
+    ? `Done — ${c3.length} form${c3.length!==1?'s':''} need review`
+    : 'All forms matched successfully!';
+  showToast(msg, c3.length ? 'warn' : 'ok');
+}
+
+/* ════════════════════════════════════════
+   RENDER STATS
+════════════════════════════════════════ */
+function renderStats(c1,c2,c3,c4){
+  document.getElementById('statsRow').innerHTML = [
+    {n:c1.length, l:'Matched — System Generated', nc:'cg', card:'sg'},
+    {n:c2.length, l:'In Policy — UW Choice',      nc:'ca', card:'uw'},
+    {n:c3.length, l:'Not in PUMAA — Review',      nc:'cr', card:'nr'},
+    {n:c4.length, l:'PUMAA Sys Generated — Not in Policy',   nc:'ct', card:'po'},
+  ].map(x=>`
+    <div class="stat ${x.card}">
+      <div class="stat-n ${x.nc}">${x.n}</div>
+      <div class="stat-l">${x.l}</div>
+    </div>`).join('');
+}
+
+/* ════════════════════════════════════════
+   RENDER SECTIONS
+════════════════════════════════════════ */
+const SEC_CONFIG = [
+  {key:'c1', sid:'s1', rowCls:'fr-sg', iconBg:'#dcfce7', iconClr:'#16a34a',
+   icon:'✓', pill:'p-g', title:'In Policy — System Generated',
+   sub:'Auto-matched from PUMAA. No action needed.', collapsed:false},
+  {key:'c2', sid:'s2', rowCls:'fr-uw', iconBg:'#fef9c3', iconClr:'#b45309',
+   icon:'⚠', pill:'p-a', title:"In Policy — Underwriter's Choice",
+   sub:'Optional UW forms that are in the policy. Confirm intentional.', collapsed:false},
+  {key:'c3', sid:'s3', rowCls:'fr-nr', iconBg:'#fee2e2', iconClr:'#dc2626',
+   icon:'✕', pill:'p-r', title:'In Policy — NOT Found in PUMAA',
+   sub:'Not in PUMAA at all. Add notes for follow-up.', collapsed:false},
+  {key:'c4', sid:'s4', rowCls:'fr-po', iconBg:'#ccfbf1', iconClr:'#0f766e',
+   icon:'○', pill:'p-t', title:'In PUMAA (System Generated) — Not in Policy',
+   sub:'Auto-selected system forms in PUMAA that are absent from the policy. UW choice forms excluded.', collapsed:true},
+];
+
+function renderSections(c1,c2,c3,c4){
+  const data = {c1,c2,c3,c4};
+  const wrap = document.getElementById('sectionsWrap');
+  wrap.innerHTML = '';
+  SEC_CONFIG.forEach(cfg=>{
+    wrap.appendChild( buildSection(cfg, data[cfg.key]) );
+  });
+}
+
+function buildSection(cfg, items){
+  const wrap   = document.createElement('div');
+  wrap.className = 'section';
+  const bodyId   = cfg.sid+'_body';
+  const arrowId  = cfg.sid+'_arr';
+  const open     = !cfg.collapsed;
+
+  // Header
+  const hd = document.createElement('div');
+  hd.className = 'sec-hd';
+  hd.innerHTML = `
+    <div class="sec-hd-icon" style="background:${cfg.iconBg};color:${cfg.iconClr}">${cfg.icon}</div>
+    <span class="sec-hd-title" style="color:${cfg.iconClr}">${cfg.title}
+      <span class="sec-hd-sub">— ${cfg.sub}</span>
+    </span>
+    <span class="pill ${cfg.pill}">${items.length}</span>
+    <span class="sec-arrow ${open?'open':''}" id="${arrowId}">▶</span>
+  `;
+  hd.onclick = ()=>toggleSec(bodyId, arrowId);
+  wrap.appendChild(hd);
+
+  // Body
+  const body = document.createElement('div');
+  body.id = bodyId;
+  body.style.display = open ? '' : 'none';
+
+  if(!items.length){
+    body.innerHTML = `<div class="empty-msg">— None —</div>`;
+  } else {
+    // Show Flag column for matched sections (c1, c2) AND "not in PUMAA" c3 (possible discrepancy)
+    const showFlag = cfg.key === 'c1' || cfg.key === 'c2' || cfg.key === 'c3';
+    const colHdr = document.createElement('div');
+    colHdr.className = 'col-hdr';
+    colHdr.style.gridTemplateColumns = showFlag ? '175px 1fr 160px 80px' : '175px 1fr 200px';
+    colHdr.innerHTML = `
+      <span>Form Number</span>
+      <span>Form Name</span>
+      <span>Notes</span>
+      ${showFlag ? '<span>Discrepancy</span>' : ''}`;
+    body.appendChild(colHdr);
+
+    items.forEach((item,i)=>{
+      const nk  = cfg.sid+'_'+i;
+      const dk  = cfg.sid+'_d_'+i;
+
+      const wrapper = document.createElement('div');
+      wrapper.style.cssText = 'border-bottom:1px solid #f1f5f9';
+
+      const row = document.createElement('div');
+      row.className = 'form-row '+cfg.rowCls;
+      row.style.gridTemplateColumns = showFlag ? '175px 1fr 160px 80px' : '175px 1fr 200px';
+      row.style.borderBottom = 'none';
+      row.setAttribute('data-search',
+        (norm(item.num)+' '+(item.desc||'').toUpperCase()));
+      row.innerHTML = `
+        <span class="f-num">${escHtml(item.num)}</span>
+        <span class="f-name">${item.desc ? escHtml(item.desc) : '<em>Not in PUMAA</em>'}</span>
+        <input class="note-inp" placeholder="Add note…" data-nk="${nk}">
+        ${showFlag ? `<button class="flag-btn" data-dk="${dk}" data-num="${escHtml(item.num)}" data-name="${escHtml(item.desc||'')}">⚠ Flag</button>` : ''}
+      `;
+
+      // Note input handler
+      row.querySelector('.note-inp').addEventListener('input', function(){
+        notes[this.dataset.nk] = this.value;
+        this.className = 'note-inp' + (this.value ? ' has-note' : '');
+      });
+
+      // Flag button handler (c1, c2, c3)
+      if(showFlag){
+        const discWrap = document.createElement('div');
+        discWrap.className = 'disc-inp-wrap';
+        discWrap.id = 'dw_'+dk;
+        const ph = cfg.key === 'c3'
+          ? `May exist in PUMAA under a different code — e.g. "RSC PART END 05 2025 EQB BU" found as "RSC PART END 05 2025 EQB BUL" in PUMAA`
+          : `Describe discrepancy — e.g. found with name 'Participation Endorsement EQB BUL' in PUMAA`;
+        discWrap.innerHTML = `<input class="disc-inp" id="di_${dk}" placeholder="${ph}" data-dk="${dk}" data-num="${escHtml(item.num)}" data-name="${escHtml(item.desc||'')}">`;
+
+        row.querySelector('.flag-btn').addEventListener('click', function(){
+          const already = this.classList.contains('flagged');
+          if(already){
+            this.classList.remove('flagged');
+            this.textContent = '⚠ Flag';
+            discWrap.classList.remove('open');
+            delete discrepancies[dk];
+          } else {
+            this.classList.add('flagged');
+            this.textContent = '✕ Unflag';
+            discWrap.classList.add('open');
+            // Register immediately with empty note so section appears right away
+            discrepancies[dk] = {
+              num   : item.num,
+              name  : item.desc || '',
+              note  : discWrap.querySelector('input').value.trim(),
+              srcKey: cfg.key
+            };
+            discWrap.querySelector('input').focus();
+          }
+          refreshDiscrepancySection();
+        });
+
+        discWrap.querySelector('input').addEventListener('input', function(){
+          const txt = this.value.trim();
+          if(this.closest('.disc-inp-wrap').classList.contains('open')){
+            discrepancies[this.dataset.dk] = {
+              num   : this.dataset.num,
+              name  : this.dataset.name,
+              note  : txt,
+              srcKey: cfg.key   // track which section this came from
+            };
+          }
+          refreshDiscrepancySection();
+        });
+
+        wrapper.appendChild(row);
+        wrapper.appendChild(discWrap);
+      } else {
+        wrapper.appendChild(row);
+      }
+
+      body.appendChild(wrapper);
+    });
+  }
+
+  wrap.appendChild(body);
+
+  // Divider (except last)
+  const div = document.createElement('div');
+  div.style.cssText = 'height:1px;background:#f1f5f9';
+  wrap.appendChild(div);
+
+  return wrap;
+}
+
+function toggleSec(bodyId, arrowId){
+  const b = document.getElementById(bodyId);
+  const a = document.getElementById(arrowId);
+  const showing = b.style.display !== 'none';
+  b.style.display = showing ? 'none' : '';
+  a.classList.toggle('open', !showing);
+}
+
+/* ════════════════════════════════════════
+   STEP UI
+════════════════════════════════════════ */
+function advanceStep(n){
+  // Mark card done
+  const card = document.getElementById('card'+n);
+  if(card){ card.classList.remove('active'); card.classList.add('done'); }
+  // Mark step node done
+  const sn = document.getElementById('sn'+n);
+  const sc = document.getElementById('sc'+n);
+  if(sn){ sn.classList.remove('active'); sn.classList.add('done'); }
+  if(sc){ sc.textContent = '✓'; }
+  // Mark line done
+  const sl = document.getElementById('sl'+n);
+  if(sl) sl.classList.add('done');
+}
+
+function checkRunnable(){
+  const btn   = document.getElementById('runBtn');
+  const pill  = document.getElementById('statusPill');
+  const ready = htmlLoaded && policyLoaded;
+  btn.disabled = !ready;
+  if(!htmlLoaded && !policyLoaded) pill.textContent = 'Upload a PUMAA file and paste form numbers to begin';
+  else if(!htmlLoaded)             pill.textContent = 'Waiting for PUMAA file upload…';
+  else if(!policyLoaded)           pill.textContent = 'Paste form numbers to continue…';
+  else                             pill.textContent = '✓ Ready — click Compare Forms';
+}
+
+/* ════════════════════════════════════════
+   SEARCH / FILTER
+════════════════════════════════════════ */
+function filterRows(q){
+  const k = q.toUpperCase().replace(/\s+/g,'');
+  document.querySelectorAll('.form-row').forEach(row=>{
+    const ds = (row.getAttribute('data-search')||'').replace(/\s+/g,'');
+    row.style.display = (!k || ds.includes(k)) ? '' : 'none';
+  });
+}
+
+/* ════════════════════════════════════════
+   DEMO
+════════════════════════════════════════ */
+function loadDemo(){
+  if(!pumaaData.sys.length && !pumaaData.uw.length){
+    showToast('Upload the PUMAA HTML file first, then load the demo','err');
+    return;
+  }
+  const nums = [
+    pumaaData.sys[0]?.num, pumaaData.sys[2]?.num, pumaaData.sys[4]?.num,
+    pumaaData.sys[6]?.num, pumaaData.sys[8]?.num,
+    pumaaData.uw[0]?.num, pumaaData.uw[1]?.num, pumaaData.uw[3]?.num,
+    'CUSTOM-FORM-999','UNKNOWN-END-X99',
+  ].filter(Boolean);
+  document.getElementById('policyText').value = nums.join('\n');
+  onPolicyInput();
+  showToast('Demo forms loaded — click Compare Forms');
+}
+
+/* ════════════════════════════════════════
+   RESET
+════════════════════════════════════════ */
+function resetAll(){
+  pumaaData    = {sys:[],uw:[],quoteNum:'',insured:''};
+  notes        = {};
+  discrepancies= {};
+  lastResult   = {c1:[],c2:[],c3:[],c4:[]};
+  htmlLoaded   = false;
+  policyLoaded = false;
+
+  document.getElementById('policyText').value      = '';
+  document.getElementById('parseBadges').style.display = 'none';
+  document.getElementById('detectNote').style.display  = 'none';
+  document.getElementById('resultsArea').style.display = 'none';
+  document.getElementById('htmlFile').value        = '';
+  document.getElementById('alert1').style.display  = 'none';
+  document.getElementById('uzEmoji').textContent   = '📥';
+  document.getElementById('uzLabel').textContent   = 'Click to choose or drag & drop here';
+  document.getElementById('uzHint').textContent    = 'Accepts the saved PUMAA Endorsements HTML file';
+  document.getElementById('discSection').style.display = 'none';
+  document.getElementById('discRows').innerHTML = '<div class="disc-empty">No discrepancies flagged yet — use ⚠ Flag on any matched row above</div>';
+  document.getElementById('discCount').textContent = '0';
+  document.getElementById('dropZone').classList.remove('loaded');
+
+  [1,2].forEach(n=>{
+    const c = document.getElementById('card'+n);
+    c.classList.remove('done','active');
+    if(n===1) c.classList.add('active');
+    document.getElementById('sn'+n).classList.remove('done','active');
+    if(n===1) document.getElementById('sn'+n).classList.add('active');
+    document.getElementById('sc'+n).textContent = n;
+    const sl = document.getElementById('sl'+n);
+    if(sl) sl.classList.remove('done');
+  });
+  document.getElementById('sn3').classList.remove('done','active');
+  document.getElementById('sc3').textContent = '3';
+  checkRunnable();
+  showToast('Reset complete');
+}
+
+/* ════════════════════════════════════════
+   DISCREPANCY SECTION — live refresh
+════════════════════════════════════════ */
+function refreshDiscrepancySection(){
+  const keys   = Object.keys(discrepancies);
+  const sec    = document.getElementById('discSection');
+  const count  = document.getElementById('discCount');
+  const rows   = document.getElementById('discRows');
+
+  // Show/hide section
+  sec.style.display = keys.length ? '' : 'none';
+  count.textContent = keys.length;
+
+  if(!keys.length){
+    rows.innerHTML = '<div class="disc-empty">No discrepancies flagged yet — use ⚠ Flag on any matched row above</div>';
+    return;
+  }
+
+  rows.innerHTML = '';
+  keys.forEach(k=>{
+    const d   = discrepancies[k];
+    const srcLabel = d.srcKey === 'c3' ? '⚠ Not found in PUMAA'
+                   : d.srcKey === 'c1' ? '✓ System Generated'
+                   : '⚠ UW Choice';
+    const srcColor = d.srcKey === 'c3' ? '#dc2626' : d.srcKey === 'c1' ? '#16a34a' : '#b45309';
+    const row = document.createElement('div');
+    row.className = 'disc-row';
+    row.innerHTML = `
+      <div>
+        <div class="disc-form-num">${escHtml(d.num)}</div>
+        <div class="disc-form-name">${escHtml(d.name||'—')}</div>
+        <div style="font-size:10.5px;margin-top:3px;font-weight:600;color:${srcColor}">${srcLabel}</div>
+      </div>
+      <div class="disc-note-text">${d.note ? escHtml(d.note) : '<em style="color:#d97706">Click the flag row above and type your note</em>'}</div>
+    `;
+    rows.appendChild(row);
+  });
+}
+
+/* ════════════════════════════════════════
+   FORMATTED LIST COPY (bullet format)
+════════════════════════════════════════ */
+function copyFormattedList(){
+  const c2 = lastResult.c2 || [];
+  const c3 = lastResult.c3 || [];
+  const discKeys = Object.keys(discrepancies);
+
+  if(!c2.length && !c3.length && !discKeys.length){
+    showToast('No data to copy — run comparison first','err');
+    return;
+  }
+
+  let out = '';
+
+  // Section 1 — Forms in policy but NOT in PUMAA (c3 = unknowns)
+  if(c3.length){
+    out += '• Forms in Policy but not available in PUMAA\n';
+    c3.forEach((item,i)=>{
+      const note = notes['s3_'+i] ? ' — '+notes['s3_'+i] : '';
+      out += `- (${item.num}) ${item.desc || item.num}${note}\n`;
+    });
+  }
+
+  // Section 2 — Forms in policy, UW choice (not auto-selected in PUMAA)
+  if(c2.length){
+    if(out) out += '\n';
+    out += '• Forms not auto-selected in PUMAA\n';
+    c2.forEach((item,i)=>{
+      const note = notes['s2_'+i] ? ' — '+notes['s2_'+i] : '';
+      out += `- (${item.num}) ${item.desc || item.num}${note}\n`;
+    });
+  }
+
+  // Section 3 — Discrepancies
+  if(discKeys.length){
+    if(out) out += '\n';
+    out += '• PUMAA vs Policy Form Discrepancy\n';
+    discKeys.forEach(k=>{
+      const d = discrepancies[k];
+      const notePart = d.note ? ' — '+d.note : '';
+      out += `- (${d.num}) ${d.name}${notePart}\n`;
+    });
+  }
+
+  navigator.clipboard.writeText(out.trimEnd())
+    .then(()=>showToast('Formatted list copied — ready to paste into Excel!'))
+    .catch(()=>showToast('Copy failed','err'));
+}
+
+/* ════════════════════════════════════════
+   REPORT / EXPORT
+════════════════════════════════════════ */
+function buildReport(){
+  const q = pumaaData.quoteNum
+    ? ` | ${pumaaData.quoteNum}${pumaaData.insured?' / '+pumaaData.insured:''}`
+    : '';
+  let out = `RISCO ENDORSEMENT COMPARISON REPORT\nDate: ${new Date().toLocaleDateString()}${q}\n${'═'.repeat(55)}\n`;
+  SEC_CONFIG.forEach((cfg,si)=>{
+    const items = lastResult[cfg.key]||[];
+    out += `\n[${'✓⚠✕○'[si]}] ${cfg.title.toUpperCase()} (${items.length})\n${'─'.repeat(45)}\n`;
+    if(!items.length){ out += '  (none)\n'; return; }
+    items.forEach((item,i)=>{
+      const note = notes[cfg.sid+'_'+i]||'';
+      out += `  ${item.num.padEnd(30)} ${item.desc||'Unknown form'}\n`;
+      if(note) out += `    ↳ NOTE: ${note}\n`;
+    });
+  });
+  // Discrepancy section
+  const discKeys = Object.keys(discrepancies);
+  if(discKeys.length){
+    out += `\n[⚠] PUMAA VS POLICY — FORM NAME DISCREPANCY (${discKeys.length})\n${'─'.repeat(45)}\n`;
+    discKeys.forEach(k=>{
+      const d = discrepancies[k];
+      out += `  ${d.num.padEnd(30)} ${d.name}\n`;
+      if(d.note) out += `    ↳ DISCREPANCY: ${d.note}\n`;
+    });
+  }
+  return out;
+}
+
+function doCopy(){
+  navigator.clipboard.writeText(buildReport())
+    .then(()=>showToast('Report copied to clipboard!'))
+    .catch(()=>showToast('Copy failed','err'));
+}
+
+function doCSV(){
+  const q = pumaaData.quoteNum||'';
+  let csv = `Quote,${q}\nDate,${new Date().toLocaleDateString()}\n\nCategory,Form Number,Form Name,Note\n`;
+  SEC_CONFIG.forEach(cfg=>{
+    (lastResult[cfg.key]||[]).forEach((item,i)=>{
+      const note = (notes[cfg.sid+'_'+i]||'').replace(/"/g,'""');
+      csv += `"${cfg.title}","${item.num}","${item.desc||'Unknown'}","${note}"\n`;
+    });
+  });
+  // Discrepancies
+  const discKeys = Object.keys(discrepancies);
+  if(discKeys.length){
+    discKeys.forEach(k=>{
+      const d = discrepancies[k];
+      const n = (d.note||'').replace(/"/g,'""');
+      csv += `"PUMAA vs Policy Discrepancy","${d.num}","${d.name}","${n}"\n`;
+    });
+  }
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download = `endorsement_${q||'comparison'}_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  showToast('CSV downloaded');
+}
+
+/* ════════════════════════════════════════
+   HELPERS
+════════════════════════════════════════ */
+function escHtml(s){
+  return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ════════════════════════════════════════
+   DRAG & DROP
+════════════════════════════════════════ */
+(function(){
+  const dz = document.getElementById('dropZone');
+  dz.addEventListener('dragover',  e=>{ e.preventDefault(); dz.classList.add('dragging'); });
+  dz.addEventListener('dragleave', ()=> dz.classList.remove('dragging'));
+  dz.addEventListener('drop', e=>{
+    e.preventDefault();
+    dz.classList.remove('dragging');
+    const f = e.dataTransfer.files[0];
+    if(!f) return;
+    const dt = new DataTransfer();
+    dt.items.add(f);
+    const inp = document.getElementById('htmlFile');
+    inp.files = dt.files;
+    handleFile(inp);
+  });
+})();
+
+/* init */
+checkRunnable();
+</script>
+</body>
+</html>
